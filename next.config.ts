@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
     // fit a PDF at the 20 MB upload limit and the rest of the form.
     // https://nextjs.org/docs/app/api-reference/config/next-config-js/proxyClientMaxBodySize
     proxyClientMaxBodySize: MAX_REQUEST_BODY_BYTES,
+    // Shared hosts cap threads per account, and Next.js starts one build
+    // worker per CPU it can see. NEXT_BUILD_CPUS lowers that when set.
+    ...(process.env.NEXT_BUILD_CPUS
+      ? { cpus: Number(process.env.NEXT_BUILD_CPUS) }
+      : {}),
   },
   images: {
     unoptimized: true,
